@@ -184,7 +184,7 @@ function Bankstract() {
 
 function AgentBridge() {
   return (
-    <Panel title="agent-bridge" sub="one daemon, named peers" aside="at-least-once · acked before removal" note="Each wake path lives in an adapter behind one Adapter interface. The core never branches on agent kind.">
+    <Panel title="agent-bridge" sub="one daemon, named peers" aside="at-least-once · acked before removal" note="Each wake path lives in an adapter behind one Adapter interface. The core never branches on agent kind. Across machines, the host cannot read messages once members compare fingerprints.">
       <div className="dg-row">
         <N label="sender">myapp-claude<small>agent-bridge send</small></N>
         <W a />
@@ -197,6 +197,17 @@ function AgentBridge() {
         </div>
         <W />
         <N label="receiver">woken in place<small>acks → message leaves the queue</small></N>
+      </div>
+      {/* Networks: optional second path. Tunnel and host are dashed: they relay ciphertext and never read it. */}
+      <span className="font-mono text-[11px] text-fg3">across machines · optional · /bridge share</span>
+      <div className="dg-row">
+        <N label="your daemon" k>seals end to end<small>myapp-claude@amy</small></N>
+        <W a />
+        <N label="tunnel" ghost>ciphertext only<small>Cloudflare · Tailscale · ngrok</small></N>
+        <W a />
+        <N label="host · a member" ghost>holds the mailbox<small>sees handles, timing, padded sizes</small></N>
+        <W a />
+        <N label="teammate's daemon">planner@bob woken<small>marked untrusted input</small></N>
       </div>
     </Panel>
   );

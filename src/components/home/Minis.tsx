@@ -64,17 +64,24 @@ const hops = [
   ['opencode', 'woken in place']
 ] as const;
 
+// Terminal line order: command, peer rows, network line, send line. Hops start once
+// the send line has typed (.seq.type runs 600ms in globals.css, plus 100ms of rest).
+const STEP = 450;
+const NET = peers.length + 1;
+const SEND = NET + 1;
+const HOP_START = SEND * STEP + 700;
+
 function AgentBridge() {
   return (
     <div className="flex grow flex-col gap-3.5 font-mono text-xs leading-[1.7]">
       {/* Peer rows use fixed ch columns so the table fits a 375px phone; the
           send line wraps with a hanging indent instead of scrolling sideways. */}
       <pre className="seq type m-0 rounded-[10px] border border-line bg-bg px-3.5 py-3 text-[11px] whitespace-pre-wrap text-fg2 sm:text-xs">
-        <span className="block" style={at(0, 450)}>
+        <span className="block" style={at(0, STEP)}>
           <span className="text-fg3">$</span> <span className="text-fg">agent-bridge peers</span>
         </span>
         {peers.map(([name, agent], i) => (
-          <span key={name} className="grid grid-cols-[14ch_11ch_auto] gap-x-[1.5ch] pl-[2ch]" style={at(i + 1, 450)}>
+          <span key={name} className="grid grid-cols-[14ch_11ch_auto] gap-x-[1.5ch] pl-[2ch]" style={at(i + 1, STEP)}>
             <span>{name}</span>
             <span>{agent}</span>
             <span>
@@ -82,7 +89,11 @@ function AgentBridge() {
             </span>
           </span>
         ))}
-        <span className="block pl-[2ch] -indent-[2ch] [overflow-wrap:anywhere]" style={at(4, 450)}>
+        {/* Remote peers print after local ones, in the CLI's own format. */}
+        <span className="block pl-[2ch] [overflow-wrap:anywhere]" style={at(NET, STEP)}>
+          Network &quot;team&quot;: planner@bob (claude).
+        </span>
+        <span className="block pl-[2ch] -indent-[2ch] [overflow-wrap:anywhere]" style={at(SEND, STEP)}>
           <span className="text-fg3">$</span>{' '}
           <span className="text-fg">agent-bridge send --as myapp-claude myapp-opencode &quot;tests pass, take the PR&quot;</span>
         </span>
@@ -93,7 +104,7 @@ function AgentBridge() {
           <span
             key={name}
             className={`hop rounded-lg px-1 py-2 text-fg ${i === 1 ? 'border-[1.5px] border-accent' : 'border border-line2'}`}
-            style={{ '--hop': `${2500 + i * 400}ms` } as CSSProperties}
+            style={{ '--hop': `${HOP_START + i * 400}ms` } as CSSProperties}
           >
             {name}
             <br />
