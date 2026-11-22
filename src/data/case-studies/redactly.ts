@@ -1,3 +1,4 @@
+import { onSite } from '../site';
 import type { CaseStudy } from './types';
 
 const redactly: CaseStudy = {
@@ -9,7 +10,7 @@ const redactly: CaseStudy = {
   status: 'shipped',
   tech: ['React 19', 'TypeScript', 'Web Worker', 'IndexedDB', 'PWA', 'Zustand'],
   links: [
-    { label: 'Try it', href: 'https://logickoder.dev/redactly/' },
+    { label: 'Try it', href: onSite('/redactly/') },
     { label: 'GitHub', href: 'https://github.com/logickoder/redactly' }
   ],
   summary:

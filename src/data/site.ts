@@ -21,6 +21,12 @@ export const site = {
   ]
 } as const;
 
+/** Absolute URL for a path on this domain, e.g. a product site another repo deploys. */
+export const onSite = (path: string) => `${site.url}${path}`;
+
+/** Directory form of a path ('/retrostash' → '/retrostash/'), so file names can be appended. */
+export const asDir = (path: string) => path.replace(/\/?$/, '/');
+
 export interface Job {
   org: string;
   role: string;

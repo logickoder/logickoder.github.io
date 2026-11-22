@@ -1,3 +1,4 @@
+import { onSite } from '../site';
 import type { CaseStudy } from './types';
 
 const retrostash: CaseStudy = {
@@ -17,9 +18,9 @@ const retrostash: CaseStudy = {
   ],
   links: [
     { label: 'GitHub', href: 'https://github.com/logickoder/retrostash' },
-    { label: 'Project site', href: 'https://logickoder.dev/retrostash' },
-    { label: 'Live playground', href: 'https://logickoder.dev/retrostash/playground' },
-    { label: 'API docs', href: 'https://logickoder.dev/retrostash/api' }
+    { label: 'Project site', href: onSite('/retrostash/') },
+    { label: 'Live playground', href: onSite('/retrostash/playground/') },
+    { label: 'API docs', href: onSite('/retrostash/api/') }
   ],
   badges: [
     {

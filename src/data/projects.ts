@@ -1,3 +1,5 @@
+import { onSite } from './site';
+
 export type ProjectCategory = 'Mobile' | 'Web' | 'Full-stack' | 'Tools';
 
 export type MiniUi = 'bankstract' | 'agent-bridge' | 'retrostash' | 'redactly';
@@ -28,6 +30,11 @@ export interface Project {
   homeLine?: string;
   homeStack?: string;
   homeCta?: string;
+  /**
+   * Product site the project's repo deploys under this domain (GitHub Pages).
+   * Not rendered. Feeds sitemap.xml; `sitemap: true` also lists the product's own sitemap in robots.txt.
+   */
+  site?: { path: string; sitemap?: boolean };
 }
 
 const gh = (repo: string): ProjectLink => ({ label: 'GitHub', href: `https://github.com/${repo}` });
@@ -117,6 +124,7 @@ const projects: Project[] = [
     line: 'Live messaging between agent CLI sessions as named peers. Claude Code, Antigravity and opencode.',
     stack: 'TypeScript · MCP · Unix socket',
     links: [gh('logickoder/agent-bridge')],
+    site: { path: '/agent-bridge/' },
     caseStudySlug: 'agent-bridge',
     featured: 2,
     mini: 'agent-bridge',
@@ -130,6 +138,7 @@ const projects: Project[] = [
     line: 'Annotation-driven caching for Retrofit, OkHttp and Ktor. POST query caching and tag-based invalidation on mutation.',
     stack: 'Kotlin Multiplatform · Ktor · OkHttp',
     links: [gh('logickoder/retrostash')],
+    site: { path: '/retrostash/', sitemap: true },
     caseStudySlug: 'retrostash',
     featured: 3,
     mini: 'retrostash',
@@ -193,7 +202,8 @@ const projects: Project[] = [
     kind: 'PWA · client-side',
     line: 'Anonymizes WhatsApp chat exports before you share them with AI models. Runs 100% in the browser.',
     stack: 'React 19 · TypeScript · Web Worker · IndexedDB',
-    links: [{ label: 'Live', href: 'https://logickoder.dev/redactly/' }, gh('logickoder/redactly')],
+    links: [{ label: 'Live', href: onSite('/redactly/') }, gh('logickoder/redactly')],
+    site: { path: '/redactly/' },
     caseStudySlug: 'redactly',
     featured: 4,
     mini: 'redactly',
@@ -275,7 +285,8 @@ const projects: Project[] = [
     links: [
       { label: 'Play', href: 'https://play.google.com/store/apps/details?id=dev.logickoder.keyguarde' },
       gh('logickoder/keyguarde')
-    ]
+    ],
+    site: { path: '/keyguarde/' }
   },
   {
     year: 2025,
