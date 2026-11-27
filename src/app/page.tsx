@@ -60,8 +60,8 @@ export default async function Home() {
           <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
             <p className="text-fg2 m-0 max-w-[52ch] flex-[1_1_420px] text-[19px] leading-[1.6]">
               I build infrastructure people don&apos;t notice until it breaks: SDKs, caching
-              libraries, kiosk launchers, CI pipelines. Senior Android at Grimaldi Group, consultant
-              for Product Studio (VFD Group), final-year Computer Engineering at UNILAG.
+              libraries, kiosk launchers, CI pipelines. Senior Android at Grimaldi Group, final-year
+              Computer Engineering at UNILAG.
             </p>
             <a href={`mailto:${site.email}`} className={`${btnPrimary} flex-none`}>
               Get in touch
@@ -198,7 +198,7 @@ export default async function Home() {
           <p className="text-fg2 m-0 text-[clamp(18px,2.4cqi,26px)] leading-normal font-light">
             Android is the home base: launchers, device policy, SDKs that walk the view tree at
             runtime. The rest of the stack comes along when the job needs it, Kotlin Multiplatform,
-            React, Python, C#/.NET. I&apos;ve mentored eight HNG cohorts and now run review
+            React, Python, C#/.NET. I&apos;ve mentored eight HNG cohorts and ran review
             infrastructure for the Zedu org. On my own time I build what I wanted and nobody
             shipped.
           </p>

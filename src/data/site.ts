@@ -36,8 +36,12 @@ export interface Job {
 // Source of truth: career/cv/cv.md in the vault. Order: present roles, then ended by end date.
 export const jobs: Job[] = [
   { org: 'Grimaldi Group', role: 'Senior Android Engineer', dates: 'Aug 2022 – Present' },
-  { org: 'Product Studio (VFD Group)', role: 'Android Engineer, consultancy', dates: 'Sep 2026 – Present' },
-  { org: 'HNG Zedu review org', role: 'Reviewer and org admin', dates: 'Oct 2026 – Present' },
+  { org: 'HNG', role: 'Engineering Mentor', dates: '2021 – Present' },
+  {
+    org: 'Product Studio (VFD Group)',
+    role: 'Android Engineer, consultancy',
+    dates: 'Sep 2026 – Nov 2026'
+  },
   { org: 'WebMD (via Tight Line)', role: 'Senior Android Engineer', dates: 'Nov 2025 – Oct 2026' },
   { org: 'BytebyBit', role: 'Senior Android Engineer', dates: 'May 2024 – Oct 2026' },
   { org: 'Wekoya', role: 'Software Engineer', dates: 'Jul 2026 – Sep 2026' },
